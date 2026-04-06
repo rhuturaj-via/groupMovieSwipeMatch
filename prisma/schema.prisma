@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://user@localhost:5432/viadb?schema=public"
+}
+
+model Room {
+  id         Int             @id @default(autoincrement())
+  code       String          @unique
+  name       String
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  members    Member[]
+  swipes     Swipe[]
+  watchlist  WatchlistItem[]
+}
+
+model Member {
+  id        Int      @id @default(autoincrement())
+  roomId    Int
+  name      String
+  isActive  Boolean  @default(true)
+  joinedAt  DateTime @default(now())
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  swipes    Swipe[]
+}
+
+model Swipe {
+  id          Int      @id @default(autoincrement())
+  roomId       Int
+  memberId     Int
+  movieId      Int
+  direction    String
+  title        String
+  overview     String   @db.Text
+  posterPath   String?
+  backdropPath String?
+  releaseDate  String?
+  score        Float?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  room         Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  member       Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([memberId, movieId])
+}
+
+model WatchlistItem {
+  id           Int      @id @default(autoincrement())
+  roomId        Int
+  movieId       Int
+  title         String
+  overview      String   @db.Text
+  posterPath    String?
+  backdropPath  String?
+  releaseDate   String?
+  score         Float?
+  matchedAt     DateTime @default(now())
+  room          Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, movieId])
+}

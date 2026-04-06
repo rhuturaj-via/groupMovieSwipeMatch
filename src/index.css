@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #fff7ef;
+    background:
+      radial-gradient(circle at top, rgba(255, 213, 74, 0.14), transparent 25%),
+      linear-gradient(180deg, #201d31 0%, #11111c 100%);
+  }
+
+  * {
+    @apply border-transparent;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-noir-900 font-sans text-base text-white antialiased;
+    background-attachment: fixed;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
